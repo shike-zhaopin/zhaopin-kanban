@@ -1406,89 +1406,225 @@
     </div>
   </div>
 
-  <h2>🧾 奖品品类建议（按您给的单价 · 实际采购价为准）</h2>
-  <div class="card">
-    <table>
-      <tr><th style="width:110px;">档位</th><th style="width:100px;">单价</th><th>可考虑品类</th></tr>
-      <tr style="background:#fffdf6;"><td><b>特等奖</b><br><small style="color:var(--sub)">1 名</small></td><td class="num"><b>¥3,000+</b></td><td>iPad、扫地机器人、智能手表、高端降噪耳机、家用投影仪<br><b style="color:#b45309;">您发的参考款（两类可选）</b>：<b>电动自行车</b> 雅迪 B18-G <b>¥3,799</b>（<b style="color:#15803d;">不用驾照</b>）｜<b>电动摩托车</b> 雅迪摩登光芒Ⅱ <b>¥4,199</b>（<b style="color:#8E0E16;">需驾照</b>）——详见下方对照</td></tr>
-      <tr><td><b>一等奖</b><br><small style="color:var(--sub)">2 名</small></td><td class="num">¥1,000–2,000</td><td>无线耳机、空气炸锅、颈椎按摩仪、电动剃须刀、机械键盘、小型咖啡机<br><b style="color:#b45309;">您发的参考款（两款可选）</b>：九号电动滑板车 E2 <b>¥1,339</b>（可折叠，能带现场）｜迪卡侬 RC100 V3 公路自行车 <b>¥1,469.9</b>（门店自提、<b>按身高选码</b>）</td></tr>
-      <tr><td><b>二等奖</b><br><small style="color:var(--sub)">4 名</small></td><td class="num">约 ¥800</td><td>蓝牙音箱、电动牙刷礼盒、智能手环、加湿器（大容量）、桌面音箱<br><b style="color:#b45309;">您发的参考款</b>：bulu&amp;blue E300 翻转屏歌词音响——平台补贴价约 <b>¥588</b>（原价 ¥968），在 ¥800 预算内还能再搭个小件</td></tr>
-      <tr><td><b>三等奖</b><br><small style="color:var(--sub)">8 名</small></td><td class="num">¥300–500</td><td>保温杯套装、桌面加湿器、香薰礼盒、充电宝、护手霜套装、多功能小工具</td></tr>
-      <tr><td><b>参与奖</b><br><small style="color:var(--sub)">75 名</small></td><td class="num">约 ¥100</td><td>零食大礼包、定制帆布袋 + 小物、咖啡 / 奶茶券、小夜灯、盲盒小物<br><small style="color:var(--sub)">90 份同款最省事，也方便统一包装成「人手一袋」</small></td></tr>
-    </table>
+  <h2>🎁 奖品推荐池（点档位切换查看）</h2>
+  <div class="hint" style="margin-bottom:14px;">这是按您给的单价搭的框架，<b>每一档都留了空位</b>——找到合适的商品后把<b>链接或截图</b>发我，我补实物图 + 实际到手价，老板点开就能看。目前已填 <b>5 款</b>（都是您发过的参考款）。</div>
+
+  <style>
+  .pw input[type="radio"]{display:none}
+  .pw .ppool{display:none;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:14px}
+  .pw #pz1:checked~.pw-body #pool-t{display:grid}
+  .pw #pz2:checked~.pw-body #pool-1{display:grid}
+  .pw #pz3:checked~.pw-body #pool-2{display:grid}
+  .pw #pz4:checked~.pw-body #pool-3{display:grid}
+  .pw #pz5:checked~.pw-body #pool-4{display:grid}
+  .pw-tab{display:inline-block;padding:10px 18px;border:2px solid #e0d5c8;background:#fff;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;color:#5c4c42;margin:0 10px 10px 0;line-height:1.3}
+  .pw-tab b{display:block;font-size:11.5px;font-weight:600;color:#8a7d70;margin-top:3px}
+  .pw #pz1:checked~.pw-tabs label[for="pz1"],
+  .pw #pz2:checked~.pw-tabs label[for="pz2"],
+  .pw #pz3:checked~.pw-tabs label[for="pz3"],
+  .pw #pz4:checked~.pw-tabs label[for="pz4"],
+  .pw #pz5:checked~.pw-tabs label[for="pz5"]{background:#8E0E16;border-color:#8E0E16;color:#fff}
+  .pw #pz1:checked~.pw-tabs label[for="pz1"] b,
+  .pw #pz2:checked~.pw-tabs label[for="pz2"] b,
+  .pw #pz3:checked~.pw-tabs label[for="pz3"] b,
+  .pw #pz4:checked~.pw-tabs label[for="pz4"] b,
+  .pw #pz5:checked~.pw-tabs label[for="pz5"] b{color:rgba(255,255,255,.82)}
+  </style>
+
+  <div class="pw">
+    <input type="radio" name="pz" id="pz1" checked>
+    <input type="radio" name="pz" id="pz2">
+    <input type="radio" name="pz" id="pz3">
+    <input type="radio" name="pz" id="pz4">
+    <input type="radio" name="pz" id="pz5">
+
+    <div class="pw-tabs">
+      <label for="pz1" class="pw-tab">🏆 特等奖<b>¥3,000+ · 1 名</b></label>
+      <label for="pz2" class="pw-tab">🥇 一等奖<b>¥1,000–2,000 · 2 名</b></label>
+      <label for="pz3" class="pw-tab">🥈 二等奖<b>约 ¥800 · 4 名</b></label>
+      <label for="pz4" class="pw-tab">🥉 三等奖<b>¥300–500 · 8 名</b></label>
+      <label for="pz5" class="pw-tab">🎁 参与奖<b>约 ¥100 · 75 名</b></label>
+    </div>
+
+    <div class="pw-body">
+
+      <div class="ppool" id="pool-t">
+        <div style="border:1.5px solid #e7c98a;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
+          <div style="height:132px;background:linear-gradient(135deg,#fdf6ee 0%,#f6e9da 100%);display:flex;align-items:center;justify-content:center;font-size:52px;">🛵</div>
+          <div style="padding:12px 14px;flex:1;display:flex;flex-direction:column;">
+            <div style="font-size:13.5px;font-weight:700;color:#3d2f26;line-height:1.45;">雅迪 B18-G<br>通勤新国标电动自行车</div>
+            <div style="font-size:21px;font-weight:800;color:#8E0E16;margin-top:6px;">¥3,799</div>
+            <div style="font-size:12px;color:#8a7d70;margin-top:auto;padding-top:8px;line-height:1.6;">新国标 · <b style="color:#15803d;">不用驾照</b><br>需上电动车牌 · 蓝牙控车<br><b style="color:#8E0E16;">⚠️ 截图显示北京专享 / 已售罄</b></div>
+          </div>
+        </div>
+
+        <div style="border:1.5px solid #e7c98a;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
+          <div style="height:132px;background:linear-gradient(135deg,#fdf6ee 0%,#f6e9da 100%);display:flex;align-items:center;justify-content:center;font-size:52px;">🛵</div>
+          <div style="padding:12px 14px;flex:1;display:flex;flex-direction:column;">
+            <div style="font-size:13.5px;font-weight:700;color:#3d2f26;line-height:1.45;">雅迪 摩登光芒Ⅱ<br>电动摩托车</div>
+            <div style="font-size:21px;font-weight:800;color:#8E0E16;margin-top:6px;">¥4,199</div>
+            <div style="font-size:12px;color:#8a7d70;margin-top:auto;padding-top:8px;line-height:1.6;">原价 ¥4,699<br><b style="color:#8E0E16;">需摩托车驾照</b> · 门店自提<br>全屏导航 / 定速巡航</div>
+          </div>
+        </div>
+
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：iPad / 扫地机器人</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：智能手表 / 降噪耳机</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ppool" id="pool-1">
+        <div style="border:1.5px solid #e0d5c8;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
+          <div style="height:132px;background:linear-gradient(135deg,#f4faf6 0%,#e8f3ec 100%);display:flex;align-items:center;justify-content:center;font-size:52px;">🛴</div>
+          <div style="padding:12px 14px;flex:1;display:flex;flex-direction:column;">
+            <div style="font-size:13.5px;font-weight:700;color:#3d2f26;line-height:1.45;">九号电动滑板车 E2</div>
+            <div style="font-size:21px;font-weight:800;color:#8E0E16;margin-top:6px;">¥1,339</div>
+            <div style="font-size:12px;color:#8a7d70;margin-top:auto;padding-top:8px;line-height:1.6;">优惠前 ¥1,999<br><b style="color:#15803d;">可折叠，能带到现场发</b><br>20km 续航 · 活力灰 / 栀子白</div>
+          </div>
+        </div>
+
+        <div style="border:1.5px solid #e0d5c8;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
+          <div style="height:132px;background:linear-gradient(135deg,#f4faf6 0%,#e8f3ec 100%);display:flex;align-items:center;justify-content:center;font-size:52px;">🚲</div>
+          <div style="padding:12px 14px;flex:1;display:flex;flex-direction:column;">
+            <div style="font-size:13.5px;font-weight:700;color:#3d2f26;line-height:1.45;">迪卡侬 RC100 V3<br>公路自行车（门店自提）</div>
+            <div style="font-size:21px;font-weight:800;color:#8E0E16;margin-top:6px;">¥1,469.9</div>
+            <div style="font-size:12px;color:#8a7d70;margin-top:auto;padding-top:8px;line-height:1.6;">优惠前 ¥1,499.9 · 已售 2 万+<br><b style="color:#b45309;">按身高选码 155–165 / 165–175</b></div>
+          </div>
+        </div>
+
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：无线耳机 / 空气炸锅</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：颈椎按摩仪 / 机械键盘</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ppool" id="pool-2">
+        <div style="border:1.5px solid #e0d5c8;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
+          <div style="height:132px;overflow:hidden;background:#f7f2ec;">
+            <img src="data:image/webp;base64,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" alt="bulu&amp;blue E300 翻转屏歌词音响" style="width:100%;height:132px;object-fit:cover;display:block;">
+          </div>
+          <div style="padding:12px 14px;flex:1;display:flex;flex-direction:column;">
+            <div style="font-size:13.5px;font-weight:700;color:#3d2f26;line-height:1.45;">bulu&amp;blue E300<br>翻转屏歌词音响</div>
+            <div style="font-size:21px;font-weight:800;color:#8E0E16;margin-top:6px;">¥588</div>
+            <div style="font-size:12px;color:#8a7d70;margin-top:auto;padding-top:8px;line-height:1.6;">原价 ¥968 · 平台补贴价<br>会「变形」的桌面音响，颜值党喜欢</div>
+          </div>
+        </div>
+
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：电动牙刷礼盒 / 智能手环</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：桌面音箱 / 大容量加湿器</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">待补充</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ppool" id="pool-3">
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：保温杯套装</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：香薰礼盒</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：充电宝 / 护手霜套装</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">待补充</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ppool" id="pool-4">
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：零食大礼包</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：定制帆布袋 + 小物</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：咖啡 / 奶茶券</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+        <div style="border:2px dashed #d8cbbd;border-radius:12px;background:#fdfaf6;display:flex;flex-direction:column;">
+          <div style="height:132px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#d0bfae;">＋</div>
+          <div style="padding:12px 14px;">
+            <div style="font-size:13px;font-weight:700;color:#8a7d70;">建议方向：小夜灯 / 盲盒小物</div>
+            <div style="font-size:11.5px;color:#a89a8a;margin-top:5px;line-height:1.55;">发链接或截图给我<br>补图 + 到手价</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </div>
 
-  <h2>🎁 车类候选对照（特等 / 一等各两款，让中奖者自己挑）</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;margin-bottom:8px;">
+  <div class="note" style="margin-top:14px;">📌 <b>同一档可以放多款，中奖者现场挑</b>——这样不会出现「中了奖但不喜欢」的尴尬。参与奖 75 份建议<b>同款</b>，方便统一包装成「人手一袋」。</div>
 
-    <div class="card" style="border:2px solid #e7c98a;background:#fffdf6;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <b style="font-size:14px;">特等奖 · A 电动自行车</b>
-        <span style="background:#e7c98a;color:#6b4a13;font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;">不用驾照</span>
-      </div>
-      <div style="font-size:14px;font-weight:700;margin-top:8px;">雅迪 B18-G 通勤新国标</div>
-      <div style="font-size:24px;font-weight:800;color:#8E0E16;line-height:1.2;margin:4px 0 2px;">¥3,799</div>
-      <div style="font-size:12.5px;color:var(--sub);">券满 2000 减 400 + 官方补贴 100</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:8px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">驾照</span><b style="color:#15803d;">不需要（属非机动车）</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">上牌</span><b>需上本地电动车牌</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">配置</span><b>蓝牙 APP 控车 · 无感用车</b></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:var(--sub);">销量</span><b>已售 5000+（类目榜第 1）</b></div>
-      </div>
-      <div style="font-size:12.5px;color:#8E0E16;margin-top:10px;line-height:1.7;background:#fdecec;padding:8px 10px;border-radius:8px;">
-        ⚠️ 截图标注「<b>北京专享</b>」，且显示「<b>商品已卖光</b>」——广州下单前必须先确认：<b>能否按 ¥3,799 买到、有没有货</b>。
-      </div>
-    </div>
-
-    <div class="card" style="border:2px solid #e7c98a;background:#fffdf6;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <b style="font-size:14px;">特等奖 · B 电动摩托车</b>
-        <span style="background:#fdecec;color:#8E0E16;font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;">需驾照</span>
-      </div>
-      <div style="font-size:14px;font-weight:700;margin-top:8px;">雅迪 摩登光芒Ⅱ</div>
-      <div style="font-size:24px;font-weight:800;color:#8E0E16;line-height:1.2;margin:4px 0 2px;">¥4,199</div>
-      <div style="font-size:12.5px;color:var(--sub);">原价 ¥4,699 · 平台加补</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:8px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">驾照</span><b style="color:#8E0E16;">需要（属机动车）</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">上牌</span><b>需上摩托车牌 + 交强险</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">配置</span><b>全屏导航 · 定速巡航</b></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:var(--sub);">销量</span><b>已售 1000+</b></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.7;">颜值最高、价格也最高，<b>但门槛在于驾照</b>——公司里没摩托车驾照的同事大概率占多数。</div>
-    </div>
-
-    <div class="card" style="border:1.5px solid #e0d5c8;">
-      <b style="font-size:14px;">一等奖 · A 电动滑板车</b>
-      <div style="font-size:14px;font-weight:700;margin-top:8px;">九号电动滑板车 E2</div>
-      <div style="font-size:24px;font-weight:800;color:#8E0E16;line-height:1.2;margin:4px 0 2px;">¥1,339</div>
-      <div style="font-size:12.5px;color:var(--sub);">优惠前 ¥1,999 · 官方补贴 600</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:8px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">携带</span><b style="color:#15803d;">可折叠，能带到现场发</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">续航</span><b>E 挡 20km · 三档时速</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">尺寸</span><b>1070mm 车长 · 8.1 寸胎</b></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:var(--sub);">配色</span><b>活力灰 / 栀子白</b></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.7;">四款里<b>唯一能直接搬到台上颁奖的</b>（折叠后进后备箱即可），现场仪式感最好。</div>
-    </div>
-
-    <div class="card" style="border:1.5px solid #e0d5c8;">
-      <b style="font-size:14px;">一等奖 · B 公路自行车</b>
-      <div style="font-size:14px;font-weight:700;margin-top:8px;">迪卡侬 RC100 V3</div>
-      <div style="font-size:24px;font-weight:800;color:#8E0E16;line-height:1.2;margin:4px 0 2px;">¥1,469.9</div>
-      <div style="font-size:12.5px;color:var(--sub);">优惠前 ¥1,499.9 · 已售 2 万+</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:8px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">尺码</span><b style="color:#b45309;">155–165 / 165–175cm 两码</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">驾照</span><b style="color:#15803d;">不需要</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">提货</span><b>门店自提，可当场试骑</b></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:var(--sub);">定位</span><b>入门级公路车 · 迪卡侬</b></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.7;">同样不用驾照、门槛最低，<b>但要按身高选码</b>——发「提车凭证」让中奖者到店试骑选码最稳妥。</div>
-    </div>
-  </div>
-
-  <div class="note" style="border-left:4px solid #e7c98a;background:#fffbf2;padding:12px 16px;">
-    💡 <b>特等奖建议两款都备，让中奖者当场选</b>：<b>电动自行车（B18-G）不用驾照</b>，覆盖面最广；<b>电动摩托车（摩登光芒Ⅱ）</b>更贵更好看，但公司里没摩托车驾照的人大概率是多数——只备这一款，很可能出现「中了奖却骑不了」。两款都备，等于把选择权交给中奖者，成本只按实际提走的那一款算。
-  </div>
+  
 
   <div class="card" style="border:2px solid #e7c98a;background:#fffdf6;margin-top:12px;">
     <b style="font-size:14px;color:#b45309;">🚚 大件奖品怎么发（这类奖品独有的问题，提前定好）</b>
