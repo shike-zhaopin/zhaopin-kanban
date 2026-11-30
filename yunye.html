@@ -243,16 +243,65 @@
     </div>
   </div>
 
-  <h2>🚌 大巴交通（已询价 · 11-30）</h2>
-  <div class="card">
+  <h2>🚌 包车比价（两家 · 11-30 询价）</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;margin-bottom:12px;">
+
+    <div class="card" style="border:1.5px solid #e0d5c8;">
+      <b style="font-size:14px;">A 家 · 按趟计价</b>
+      <div style="font-size:26px;font-weight:800;color:#8E0E16;line-height:1.2;margin:8px 0 2px;">¥1,700</div>
+      <div style="font-size:12.5px;color:var(--sub);">含 4 趟 · <b>1 辆 50 座（已明确）</b></div>
+      <div style="font-size:13px;line-height:1.9;margin-top:10px;color:#5c4c42;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">跑法</span><b>接 2 趟 + 回 2 趟</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">另需承担</span><b>司机餐 + 停车费</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">超时 / 超公里</span><b>无（按趟包干）</b></div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0;"><span style="color:var(--sub);">价格空间</span><b>实价，无折扣</b></div>
+      </div>
+      <div style="font-size:12.5px;color:#8E0E16;margin-top:10px;line-height:1.7;background:#fdecec;padding:8px 10px;border-radius:8px;">
+        ⚠️ <b>大巴停不了云野</b>——90 人要另找停车场，这也是它最麻烦的一点。
+      </div>
+    </div>
+
+    <div class="card" style="border:2px solid #15803d;background:#f4faf6;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:14px;">B 家 · 市内包天</b>
+        <span style="background:#15803d;color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;">停车不操心</span>
+      </div>
+      <div style="font-size:26px;font-weight:800;color:#8E0E16;line-height:1.2;margin:8px 0 2px;">¥1,400</div>
+      <div style="font-size:12.5px;color:var(--sub);">一天 · <b>含 100 公里 / 8 小时</b></div>
+      <div style="font-size:13px;line-height:1.9;margin-top:10px;color:#5c4c42;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">超公里</span><b>¥5 / 公里</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">超时</span><b>¥50 / 小时</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">司机餐补</span><b>¥30 / 餐（我们出）</b></div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0;"><span style="color:var(--sub);">高速 / 停车</span><b>实报实销</b></div>
+      </div>
+      <div style="font-size:12.5px;color:#15803d;margin-top:10px;line-height:1.7;background:#eaf6ee;padding:8px 10px;border-radius:8px;">
+        ✅ <b>司机自己找停车场</b>——正好解决「云野停不了大巴」这个最麻烦的问题。
+      </div>
+      <div style="font-size:12.5px;color:#8E0E16;margin-top:8px;line-height:1.7;">
+        ⚠️ <b>还没说几座的车</b>——这是决定它能不能用的前提（见下方测算）。
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:6px 10px;">
     <table>
-      <tr><td style="width:130px;color:var(--sub);">报价</td><td><b class="hl">¥1,700 含 4 趟</b>（<b>1 辆 50 座</b>）</td></tr>
-      <tr><td style="color:var(--sub);">跑法</td><td>90 人分 2 批：<b>接两趟 + 回两趟 = 4 趟</b>，司机说一天最多跑 4 趟，<b>刚好够</b></td></tr>
-      <tr><td style="color:var(--sub);">另需承担</td><td><b>我们负责师傅餐</b>；<b>停车费实报实销</b></td></tr>
-      <tr><td style="color:var(--sub);">价格空间</td><td>司机报的是实价，<b>当前用车紧张、没谈下折扣</b>——建议尽早锁车</td></tr>
+      <tr><th style="width:170px;">项目</th><th>A 家（¥1,700/4 趟）</th><th>B 家（¥1,400/天）</th></tr>
+      <tr><td>基础价</td><td class="num">¥1,700</td><td class="num">¥1,400</td></tr>
+      <tr><td>座位数</td><td class="num"><b style="color:#15803d;">50 座（已确认）</b></td><td class="num"><b style="color:#8E0E16;">？未告知</b></td></tr>
+      <tr><td>我们实际用车</td><td colspan="2">13:00 司机到场 → 22:00 最后一趟回公司，<b>约 9 小时</b>；单程约 15 公里 × 4 趟 ≈ <b>70 公里</b></td></tr>
+      <tr><td>超时费</td><td class="num">无</td><td class="num">约 1 小时 → <b>+¥50</b></td></tr>
+      <tr><td>超公里费</td><td class="num">无</td><td class="num">约 70km，<b>未超 100km</b> → ¥0</td></tr>
+      <tr><td>司机餐</td><td class="num">我们负责</td><td class="num">¥30/餐 × 1 ≈ <b>¥30</b></td></tr>
+      <tr><td>停车</td><td class="num"><b style="color:#8E0E16;">需另找</b>（云野停不了大巴）</td><td class="num"><b style="color:#15803d;">司机自己找</b>，费用实报</td></tr>
+      <tr style="background:#f4faf6;"><td><b>合计（不含停车）</b></td><td class="num"><b class="hl">¥1,700</b></td><td class="num"><b class="hl">≈ ¥1,480</b></td></tr>
     </table>
   </div>
-  <div class="note">💰 交通摊到 90 人 = <b>人均 ¥19</b>；<b>含大巴后总预算 ¥22,580</b>（20,880 + 1,700，人均 ¥251）。<br>⏱️ <b>注意</b>：1 辆车要跑 2 趟接人，<b>第 2 批会比第 1 批晚到约 40 分钟</b>——流程里已按这个前提排（第 1 批先签到热身）。</div>
+
+  <div class="note">💰 <b>结论：如果 B 家是 50 座，它明显更优</b>——便宜约 ¥220，而且<b>不用我们操心停车</b>。<br>⚠️ <b>但必须先问清座位数</b>：<br>· 若是 <b>50 座</b> → 跑法同 A 家（接 2 趟 + 回 2 趟），8 小时略超 1 小时，成本 ≈¥1,480，<b>推荐 B 家</b>；<br>· 若是 <b>30 座左右</b> → 90 人要跑 3–4 趟，<b>8 小时绝对不够</b>，超时费会涨到 ¥150–300，公里数也可能破 100km，成本反超 A 家；<br>· 若是 <b>20 座以下</b> → 直接排除。<br>📌 <b>问客服就一句：「车是多少座的？90 人接两趟够吗？」</b> 另外确认<b>8 小时从什么时候开始算</b>（司机到场 or 发车），这决定超时是 1 小时还是 2 小时。</div>
+
+  <div class="note">🧮 <b>含车总预算</b>：团建 20,880 + 包车（A 家 1,700 / B 家约 1,480）→ <b>A 家 ¥22,580（人均 ¥251）｜B 家 ≈¥22,360（人均 ¥248）</b>。差价只有 ¥220，<b>选哪个主要看「停车省心」值不值这 220</b>。</div>
+
+  
 
   <h2>📜 预留营位与退改规则（商家口径）</h2>
   <div class="card" style="border:1.5px solid #e0b4b4;background:#fffafa;">
@@ -282,7 +331,7 @@
       <tr><td>烧烤 + 竞技类游戏<br><small style="color:var(--sub)">不包场口径</small></td><td><small>餐食同烧烤套餐（见上）</small></td><td>¥15,120 + 90 × ¥108（3 个游戏 · 教练带）</td><td class="num hl">¥0（免）</td><td class="num">¥24,840</td><td class="num">¥276</td></tr>
       <tr><td><b>加项</b></td><td colspan="4">碳烤全羊 ¥1980/只（现场烘烤 + 洋葱生菜 + 羊杂汤 + 烤制师傅，90 人建议 2–3 只）｜围炉煮茶 ¥168/2-3人 · ¥318/4-6人，茶点 11 样（红茶/玫瑰花茶/红枣片/红薯/沙糖桔/年糕/棉花糖/柿饼/花生/桂圆/瓜子），限时 4 小时超时另收费</td><td class="num">—</td></tr>
     </table>
-    <p class="hint" style="margin-top:8px;">📌 <b>包场 vs 只订餐</b>：只订餐 90×168=¥15,120，但只覆盖 90 人、按院分开；<b>包场 ¥18,480 多花 ¥3,360，换来整场不拼场 + 场地设施全含 + 家属余量（最多 110 人）</b>。工作日家属一般不多，所以这 ¥3,360 主要是买「整场独立、不跟别的公司拼」和「人数有弹性」，不是买人头。再加 4 位师傅 ¥2,400，总计 <b>¥20,880（人均 ¥232）</b>，与商家微信口径「110 人包场含餐差不多 2.1w+」一致 ✓<br>🚌 <b>再加大巴 ¥1,700（1 辆 50 座 4 趟）→ 全含 ¥22,580（人均 ¥251）</b>，另需负责师傅餐 + 停车费实报。</p>
+    <p class="hint" style="margin-top:8px;">📌 <b>包场 vs 只订餐</b>：只订餐 90×168=¥15,120，但只覆盖 90 人、按院分开；<b>包场 ¥18,480 多花 ¥3,360，换来整场不拼场 + 场地设施全含 + 家属余量（最多 110 人）</b>。工作日家属一般不多，所以这 ¥3,360 主要是买「整场独立、不跟别的公司拼」和「人数有弹性」，不是买人头。再加 4 位师傅 ¥2,400，总计 <b>¥20,880（人均 ¥232）</b>，与商家微信口径「110 人包场含餐差不多 2.1w+」一致 ✓<br>🚌 <b>再加包车</b>：A 家 ¥1,700（1 辆 50 座 4 趟）→ 全含 <b>¥22,580（人均 ¥251）</b>；B 家市内包天 ¥1,400（8h / 100km，座位待确认）≈¥1,480 → 全含 <b>≈¥22,360（人均 ¥248）</b>。两家均需停车费实报，<b>B 家由司机自己找停车场</b>。</p>
   </div>
 
   <h2>小院实拍</h2>
@@ -436,6 +485,8 @@
       <li><b style="color:#15803d;">包场费用范围</b>：<b>¥18,480（110 × ¥168）已含场地、设施、烧烤餐</b>，<b>无额外清洁费 / 服务费</b>（11-30 确认）——不含的是烧烤师傅（¥200/小时/位，可选）与停车超时费。</li>
       <li><b style="color:#15803d;">宠物规则</b>：<b>须带牵引绳</b>；<b>不可带流浪宠物</b>；<b>自家宠物自行看管、自己负责</b>（11-30 确认）。</li>
       <li><b>新春布置</b>：<b style="color:#15803d;">不额外收费</b>——商家原话「年底将至他们本来就要有些装扮的」，属于常态化节日布置（11-30 确认）🧧</li>
+      <li><b style="color:#15803d;">游戏是自行组织</b>：微信确认「游戏是自行组织吗」→ 商家回「<b>对</b>」，<b>商家不提供游戏组织和教练</b>，游园会 4 个点位全靠我们自己人（一人一岗正好对上）。</li>
+      <li><b style="color:#15803d;">可提供桌子</b>：商家回「可能需要你们提供一下桌子」——<b>布场用的桌子找商家要</b>，不用自己搬。</li>
       <li><b>停车收费</b>：门口就是停车场；<b>到前台扫码可领 4 小时停车优惠</b>，超出 <b>¥5/小时、按车计</b>（11-30 确认按车辆算，不按人头）。</li>
       <li style="color:#8E0E16;"><b>⚠️ 大巴车停不了</b>：商家明确回复「大巴车停不了哦」——90 人大巴出行的停放点 / 接驳方式需另确认。</li>
       <li><b>提前买东西寄存 / 寄过去</b>：商家回复「可以的」，收货地址与收件人写法见下方。</li>
