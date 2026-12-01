@@ -200,6 +200,14 @@ footer a{color:var(--mid)}
       <span class="cnt" id="oCnt"></span>
     </div>
     <div class="tblwrap"><table id="oTbl"></table></div>
+
+    <div class="h2row">
+      <div class="h2">各部门加班统计（按月）</div>
+      <select id="otMon" class="h2search" style="width:150px"></select>
+      <span class="cnt" id="otDeptCnt"></span>
+    </div>
+    <div class="tblwrap"><table id="otDeptTbl"></table></div>
+    <div class="note" id="otDeptNote"></div>
   </div>
 
   <!-- ═══ 异常情况 ═══ -->
@@ -547,6 +555,64 @@ function drawOT(){
 }
 document.getElementById("oName").addEventListener("input",drawOT);
 drawOT();
+
+/* ── 各部门加班统计（按月，口径依员工手册）── */
+(function(){
+  var PER_ALERT = 20;    /* 人均月加班 > 20h → 管理预警 */
+  var CAP_ALERT = 36;    /* 单人月累计 > 36h → 不予核算 */
+  function monOf(s){
+    var m = String(s||"").match(/(\d{4})\/(\d{1,2})/);
+    return m ? (m[1] + "-" + (m[2].length<2 ? "0"+m[2] : m[2])) : "";
+  }
+  var mons = [...new Set(D.overtime.map(function(x){return monOf(x.start)}).filter(Boolean))].sort().reverse();
+  var sel = document.getElementById("otMon");
+  sel.innerHTML = mons.map(function(m){ return '<option value="'+m+'">'+m.replace("-"," 年 ")+" 月</option>"; }).join("");
+  var dCols=[{t:"部门"},{t:"加班人数"},{t:"加班人次"},{t:"加班总时长(h)"},{t:"人均(h)"},{t:"最长单人(h)"},{t:"提示"}];
+
+  function drawDept(){
+    var m = sel.value;
+    var rows = D.overtime.filter(function(x){ return monOf(x.start)===m; });
+    var by = {};
+    rows.forEach(function(x){
+      var d = x.dept || "未填部门";
+      if(d === x.name) d = "部门待核（填成了姓名）";   /* 明细里部门被填成人名的，单独归集 */
+      var o = by[d] || (by[d] = {dept:d, n:0, cnt:0, total:0, max:0, maxName:""});
+      o.cnt += 1; o.total += (+x.total || 0);
+      if(!o.seen) o.seen = {};
+      if(!o.seen[x.name]){ o.seen[x.name]=1; o.n += 1; }
+      if((+x.total||0) > o.max){ o.max = +x.total||0; o.maxName = x.name; }
+    });
+    var list = Object.keys(by).map(function(k){ return by[k]; })
+      .map(function(o){ o.avg = o.n ? o.total/o.n : 0; return o; })
+      .sort(function(a,b){ return b.total - a.total; });
+
+    var tot = list.reduce(function(a,o){return a+o.total},0);
+    var ppl = list.reduce(function(a,o){return a+o.n},0);
+    document.getElementById("otDeptCnt").textContent =
+      "共 "+list.length+" 个部门 · 加班合计 "+N(tot)+" h · 涉及 "+ppl+" 人";
+
+    sortTbl(document.getElementById("otDeptTbl"), dCols, list.map(function(o){
+      return [o.dept, o.n, o.cnt, o.total, o.avg, o.max+(o.maxName?"（"+o.maxName+"）":""), ""];
+    }), function(r){
+      var avg = +r[4] || 0;
+      var tag = avg > PER_ALERT
+        ? "<span class='pill red'>人均超 "+PER_ALERT+"h，需预警</span>"
+        : (avg >= PER_ALERT*0.8 ? "<span class='pill org'>接近预警线</span>" : "<span class='pill gre'>正常</span>");
+      return "<tr><td class='lft'><b>"+esc(r[0])+"</b></td><td class='num'>"+r[1]+"</td><td class='num'>"+r[2]+
+        "</td><td class='num'><b>"+N(r[3])+"</b></td><td class='num'>"+N(r[4])+"</td><td class='num'>"+esc(r[5])+
+        "</td><td>"+tag+"</td></tr>";
+    });
+
+    var over = list.filter(function(o){ return o.max > CAP_ALERT; });
+    document.getElementById("otDeptNote").innerHTML =
+      "口径：按<b>加班开始日期</b>归月，统计该月各部门加班总时长与人均时长。" +
+      "依员工手册：<b>人均月加班超 "+PER_ALERT+" 小时</b>的部门需发出管理预警、提交工作饱和度分析与效率优化方案；" +
+      "<b>单人月累计超 "+CAP_ALERT+" 小时</b>的部分公司不予审批核算。" +
+      (over.length ? " 本月有 <b style='color:#B42318'>"+over.length+"</b> 个部门出现单人超 "+CAP_ALERT+" 小时："+over.map(function(o){return esc(o.maxName)+" "+N(o.max)+"h";}).join("、") : "");
+  }
+  sel.addEventListener("change", drawDept);
+  drawDept();
+})();
 
 /* ── 异常情况 ── */
 if(D.anomaly){
