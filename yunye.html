@@ -151,7 +151,7 @@
   <button class="on" data-t="sflow">🗓️ 流程汇总</button>
   <button data-t="s2">🏕️ 云野椿风方案<span class="tag">已确认</span></button>
   <button data-t="sgame">🎴 游园会小游戏<span class="tag">模板</span></button>
-  <button data-t="slottery">🎲 年会抽奖<span class="tag">待决策</span></button>
+  <button data-t="slottery">🎲 年会抽奖<span class="tag">已定方式</span></button>
   <button data-t="sgoods">📦 物料清单<span class="tag">价格待补</span></button>
   <button data-t="s4">📆 档期 &amp; 天气预估</button>
 </div></nav>
@@ -176,14 +176,14 @@
       <tr style="background:#fffdf6;"><td class="num">14:20–16:20</td><td><b>🎴 游园会小游戏</b><br><small style="color:var(--sub)">约 2 小时</small></td><td>4 个点位：套圈 → 摇骰子比大小 → 夹零食大战 → 蒙眼铲钱（集 3 章解锁终局），一人一岗；<b>礼品奖品先到先得</b></td></tr>
       <tr style="background:#fffdf6;"><td class="num">16:20 起</td><td><b>自由活动</b></td><td>乒乓球 · 羽毛球 · 踢毽子 · 飞盘 · 台球 · 桌游 · 麻将 · K歌 · 露营 · <b>采摘水果</b> · 拍照打卡 · 动物互动，按兴趣自由组合</td></tr>
       <tr><td class="num">17:30–19:30</td><td><b>🍖 烧烤晚宴</b><br><small style="color:var(--sub)">开餐 17:30–18:00</small></td><td><b>17:30 开餐，视大家到齐情况可延到 18:00</b>；4 位师傅掌炉，另留 1 个摊位给员工自己烤；家属同桌；<b>宠物在草坪区、全程牵绳</b></td></tr>
-      <tr><td class="num">19:30–20:30</td><td><b>🎲 年会抽奖</b></td><td>年度总结 + 抽奖；<b>具体方式 / 预算 / 轮次见「年会抽奖」板块的 4 个决策点</b><br><small style="color:var(--sub)">若选「分两轮」，18:30 会插入一轮小奖（三等 + 普照）暖场</small></td></tr>
+      <tr><td class="num">19:30–20:30</td><td><b>🎲 年会抽奖</b></td><td>年度总结 + 抽奖；<b>纸券抽奖箱</b>——入场发券、现场摸球，约 20–25 分钟</td></tr>
       <tr><td class="num">20:30–21:00</td><td><b>🌙 夜场</b></td><td>星空电影 / KTV 续唱 / 桌游麻将，大合影<br><b style="color:#b45309;">⚠️ 篝火晚会与仙女棒仅周六及节假日晚上有，1/8（周五）没有</b></td></tr>
       <tr><td class="num">21:00–21:20</td><td><b>第 1 趟返程</b></td><td>第 1 批（早上先来的那批）先走；车到公司后<b>立即返回</b>接第 2 批</td></tr>
       <tr style="background:#fdecec;"><td class="num">21:40–22:00</td><td><b>第 2 趟返程</b></td><td>第 2 批（剩下的人）上车，清点物料与人数；<b style="color:#8E0E16;">必须在 22:00 关场前全部离开</b></td></tr>
       <tr><td class="num">22:00</td><td><b>场地关闭</b></td><td>—</td></tr>
     </table>
   </div>
-  <div class="note">⚠️ <b>需决策</b>：<b>篝火晚会 + 仙女棒仅周六及节假日晚上</b>，1/8（周五）没有；改 <b>1/9 或 1/16</b> 就有，但休息日涨价（幅度待确认）。<br>⚠️ <b>待定</b>：抽奖 4 项决策（待老板勾）。<br>❓ <b>待确认</b>：采摘水果、动物互动是否另收费。</div>
+  <div class="note">⚠️ <b>需决策</b>：<b>篝火晚会 + 仙女棒仅周六及节假日晚上</b>，1/8（周五）没有；改 <b>1/9 或 1/16</b> 就有，但休息日涨价（幅度待确认）。<br>❓ <b>待确认</b>：采摘水果、动物互动是否另收费。</div>
 
   <h2>📌 关键前置节点（倒推表）</h2>
   <div class="card" style="padding:6px 10px;">
@@ -568,222 +568,24 @@
 </section>
 
 <section id="slottery">
-  <h2>🎲 年会抽奖 · 待决策方案</h2>
-  <div class="hint">90 人 · 团建当晚进行。下面 <b>4 个决策点</b>，<b>每项勾一个</b>就定了；标「推荐」的是按 90 人规模、场地条件和现有流程算出的默认值。</div>
-
-  <h2>决策 1 · 抽奖方式（2 选 1）</h2>
-  <div class="hint" style="margin-bottom:10px;">⚠️ <b>现场没有 LED 大屏 / 投影</b>（商家只确认有中央舞台），只列不依赖大屏的方式。</div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;margin-bottom:8px;">
-
-    <div class="card" style="border:1.5px solid #e0d5c8;">
-      <b style="font-size:14px;">📱 A · 扫码 / 摇一摇（小程序）</b>
-      <div style="font-size:22px;font-weight:800;color:#8E0E16;line-height:1.2;margin:8px 0 2px;">¥0–300</div>
-      <div style="font-size:12.5px;color:var(--sub);">部分小程序高级功能收费</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:8px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">氛围</span><b>★★★★</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">耗时</span><b>15–20 分钟</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">依赖</span><b style="color:#8E0E16;">现场网络稳定</b></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:var(--sub);">操作</span><b>中（须提前演练）</b></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.7;">全员扫码进入，系统随机抽，结果发到各自手机、主持人同步播报，可设不重复中奖。<b style="color:#b45309;">户外草坪信号不稳就有风险</b>，须提前一周到现场实测。</div>
+  <h2>🎲 年会抽奖 · 纸券抽奖箱</h2>
+  <div class="card" style="border:2px solid #15803d;background:#f4faf6;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <b style="font-size:15px;">✅ 传统纸券抽奖箱</b>
+      <span style="background:#15803d;color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;">已定</span>
     </div>
-
-    <div class="card" style="border:2px solid #15803d;background:#f4faf6;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <b style="font-size:14px;">✅ B · 传统纸券抽奖箱</b>
-        <span style="background:#15803d;color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;">推荐</span>
-      </div>
-      <div style="font-size:22px;font-weight:800;color:#8E0E16;line-height:1.2;margin:8px 0 2px;">≈¥100</div>
-      <div style="font-size:12.5px;color:var(--sub);">印 90 张号码券，可并入游园会物料一起印</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:8px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">氛围</span><b>★★★</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">耗时</span><b>20–25 分钟</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">依赖</span><b style="color:#15803d;">无（零设备零网络）</b></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:var(--sub);">操作</span><b>低（谁都能上手）</b></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.7;">入场发券、现场摸球，号码可以和<b>游园会集章卡印在一起</b>。缺点是要 2 个人唱票记票，比扫码朴素一档。</div>
-    </div>
-  </div>
-
-  <div class="note" style="border-left:4px solid #e7c98a;background:#fffbf2;padding:12px 16px;">
-    💡 <b>为什么推荐 B 纸券</b>：这是户外草坪、没大屏、网络不保证的场景。<b>纸券的唯一风险是「人算错票」，加 1 个监票就解决</b>；<b>扫码的唯一风险是「现场没信号」，一旦没信号当场没法补救</b>。想省钱且不怕多花 10 分钟，B 更稳。
-  </div>
-
-  
-
-  <h2>决策 2 · 奖品配置（3 选 1）</h2>
-  <div class="hint" style="margin-bottom:10px;"><b>奖品单价</b>：特等 ¥3,000+ ／ 一等 ¥1,000–2,000 ／ 二等 ¥800 ／ 三等 ¥300–500 ／ 参与 ¥100。<br>大奖固定 <b>1 + 2 + 4 + 8 = 15 份</b>、合计 <b>¥12,400</b>；三个选项的差别<b>只在参与奖怎么发</b>。</div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:8px;">
-
-    <div class="card" style="border:1.5px solid #e0d5c8;">
-      <b style="font-size:14px;">A · 人人有份 + 中奖者再拿普照</b>
-      <div style="font-size:26px;font-weight:800;color:#8E0E16;line-height:1.2;margin:8px 0 2px;">¥21,400</div>
-      <div style="font-size:12.5px;color:var(--sub);">人均 <b>¥238</b> · 共 <b>105 件</b>（90 普照 + 15 大奖）</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:10px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">特等奖</span><b>1 名 × ¥3,000</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">一等奖</span><b>2 名 × ¥1,500</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">二等奖</span><b>4 名 × ¥800</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">三等奖</span><b>8 名 × ¥400</b></div>
-        <div style="display:flex;justify-content:space-between;padding:4px 0;"><span style="color:var(--sub);">参与奖</span><b>90 名 × ¥100</b></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.7;">最阔气。但 15 位中奖者会<b>一人拿两份</b>（大奖 + 普照），这 15 份普照是重复的，<b>白多花 ¥1,500</b>。</div>
-    </div>
-
-    <div class="card" style="border:2px solid #15803d;background:#f4faf6;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <b style="font-size:14px;">✅ B · 中奖者不重复拿普照</b>
-        <span style="background:#15803d;color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;">推荐</span>
-      </div>
-      <div style="font-size:26px;font-weight:800;color:#8E0E16;line-height:1.2;margin:8px 0 2px;">¥19,900</div>
-      <div style="font-size:12.5px;color:var(--sub);">人均 <b>¥221</b> · 共 <b>90 件</b>（人人正好一份）</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:10px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">特等奖</span><b>1 名 × ¥3,000</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">一等奖</span><b>2 名 × ¥1,500</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">二等奖</span><b>4 名 × ¥800</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">三等奖</span><b>8 名 × ¥400</b></div>
-        <div style="display:flex;justify-content:space-between;padding:4px 0;"><span style="color:var(--sub);">参与奖</span><b>75 名 × ¥100</b></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.7;">90 人<b>人手一份、不重不漏</b>：15 人拿大奖、75 人拿普照。这是「全员有奖」里最省的排法，<b>比 A 少买 15 份</b>。</div>
-    </div>
-
-    <div class="card" style="border:1.5px solid #e0d5c8;">
-      <b style="font-size:14px;">C · 普照限量 50 份</b>
-      <div style="font-size:26px;font-weight:800;color:#8E0E16;line-height:1.2;margin:8px 0 2px;">¥17,400</div>
-      <div style="font-size:12.5px;color:var(--sub);">人均 <b>¥193</b> · <b>65 人有</b>（15 大奖 + 50 普照）</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:10px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">特等奖</span><b>1 名 × ¥3,000</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">一等奖</span><b>2 名 × ¥1,500</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">二等奖</span><b>4 名 × ¥800</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:4px 0;"><span style="color:var(--sub);">三等奖</span><b>8 名 × ¥400</b></div>
-        <div style="display:flex;justify-content:space-between;padding:4px 0;"><span style="color:var(--sub);">参与奖</span><b>50 名 × ¥100</b></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.7;">普照限量、<b>凭游园会集章卡领</b>。省 ¥2,500，但有 <b>25 人什么都拿不到</b>，容易在群里被问「为什么他没有」——除非老板明确要控预算，不建议。</div>
-    </div>
-  </div>
-
-  <div class="note" style="border-left:4px solid #e7c98a;background:#fffbf2;padding:12px 16px;">
-    💡 <b>如果这个总价超出老板预期，有三条降配路径</b>（都不动大奖，只动普照）：
-    <div style="margin-top:8px;font-size:13px;line-height:1.95;">
-      · <b>参与奖 ¥100 → ¥50</b>：B 配置从 ¥19,900 降到 <b>¥16,150</b>（人均 ¥179），仍人人有份，只是实物小一点<br>
-      · <b>参与奖换成「游园会剩余小礼品 + 奶茶券」</b>：实际成本可压到 ¥30–50/份<br>
-      · <b>干脆不设普照、只抽 15 份大奖</b>：<b>¥12,400</b>（人均 ¥138），但 75 人空手，气氛看老板取舍
-    </div>
-  </div>
-
-  
-
-  <h2>决策 3 · 抽奖规则与轮次（3 选 1）</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:8px;">
-
-    <div class="card" style="border:1.5px solid #e0d5c8;">
-      <b style="font-size:14px;">A · 一次抽完</b>
-      <div style="font-size:13px;color:var(--sub);margin-top:6px;">三段连抽 · 约 20 分钟</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:8px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">顺序</span><b>三等奖 → 二等奖 → 一等奖</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">重复中奖</span><b>不可重复</b></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:var(--sub);">时间点</span><b>19:30 起，一次结束</b></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.7;">最省事、流程最短。<b>但高潮只有一次</b>，前面抽小奖时容易没人看。</div>
-    </div>
-
-    <div class="card" style="border:2px solid #15803d;background:#f4faf6;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <b style="font-size:14px;">✅ B · 分两轮</b>
-        <span style="background:#15803d;color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;">推荐</span>
-      </div>
-      <div style="font-size:13px;color:var(--sub);margin-top:6px;">暖场 + 压轴 · 共约 25 分钟</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:8px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">第一轮</span><b>18:30 晚宴中：三等 + 普照</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">第二轮</span><b>19:30 压轴：二等 + 一等</b></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:var(--sub);">重复中奖</span><b>不可重复</b></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.7;">边吃边抽小奖把人拉到台前，<b>19:30 再放大招收尾</b>，两个高潮、注意力不散。只会多占 5 分钟。</div>
-    </div>
-
-    <div class="card" style="border:1.5px solid #e0d5c8;">
-      <b style="font-size:14px;">C · 按组 / 按桌抽</b>
-      <div style="font-size:13px;color:var(--sub);margin-top:6px;">每组保底 · 约 30 分钟</div>
-      <div style="font-size:13px;line-height:1.9;margin-top:8px;color:#5c4c42;">
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">分法</span><b>按部门 / 桌号分成 8–10 组</b></div>
-        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0;"><span style="color:var(--sub);">保底</span><b>每组至少出 1 名奖</b></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:var(--sub);">时间点</span><b>19:30 起，约 30 分钟</b></div>
-      </div>
-      <div style="font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.7;"><b>照顾人少的部门</b>、不会出现某部门全员陪跑。缺点是要提前排组、现场唱票慢，<b>比前两种多 10 分钟</b>。</div>
-    </div>
-  </div>
-
-  <h2>决策 4 · 与游园会联动（3 选 1）</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:8px;">
-
-    <div class="card" style="border:1.5px solid #e0d5c8;">
-      <b style="font-size:14px;">🔗 A · 完全独立</b>
-      <div style="font-size:13px;color:var(--sub);margin-top:6px;">抽奖名单 = 全体 90 人</div>
-      <ul style="margin-left:18px;font-size:13px;color:#5c4c42;margin-top:8px;line-height:1.9;">
-        <li>最公平，人人同概率</li>
-        <li>行政部最省事，不用统计集章</li>
-        <li><b style="color:#b45309;">游园会玩不玩都不影响中奖</b>，游戏参与度可能偏低</li>
-      </ul>
-    </div>
-
-    <div class="card" style="border:2px solid #15803d;background:#f4faf6;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <b style="font-size:14px;">✅ B · 集章换抽奖机会</b>
-        <span style="background:#15803d;color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;">推荐</span>
-      </div>
-      <div style="font-size:13px;color:var(--sub);margin-top:6px;">集满 3 章 +1 次机会（最多 +1）</div>
-      <ul style="margin-left:18px;font-size:13px;color:#5c4c42;margin-top:8px;line-height:1.9;">
-        <li>直接把游园会已有的<b>集 3 章解锁终局</b>机制用上，零新增成本</li>
-        <li>集章者的中奖权重翻倍，<b>玩游戏的积极性明显更高</b></li>
-        <li>需在抽奖前收一次集章卡做统计（约 10 分钟）</li>
-      </ul>
-    </div>
-
-    <div class="card" style="border:1.5px solid #e0d5c8;">
-      <b style="font-size:14px;">🏆 C · 游戏冠军直通</b>
-      <div style="font-size:13px;color:var(--sub);margin-top:6px;">4 个点位第一名直接进大奖池</div>
-      <ul style="margin-left:18px;font-size:13px;color:#5c4c42;margin-top:8px;line-height:1.9;">
-        <li>4 个点位各取 1 名（共 4 人）进一 / 二等奖池</li>
-        <li>竞技感最强，<b>会逼着大家认真玩</b></li>
-        <li><b style="color:#8E0E16;">容易引发「凭什么他直通」的公平争议</b>，需提前把规则讲透</li>
-      </ul>
-    </div>
-  </div>
-
-  <h2>📋 决策勾选表（可直接打印给老板）</h2>
-  <div class="card" style="padding:6px 10px;">
-    <table>
-      <tr><th style="width:44px;">#</th><th style="width:150px;">决策项</th><th>选项（勾一个）</th></tr>
-      <tr><td class="num">1</td><td><b>抽奖方式</b><br><small style="color:var(--sub)">现场无大屏</small></td><td>☐ A 扫码摇一摇（¥0–300）　<b style="color:#15803d;">☐ B 纸券抽奖箱（≈¥100）</b></td></tr>
-      <tr><td class="num">2</td><td><b>奖品配置</b></td><td>☐ A 人人有份+重复 ¥21,400（人均 238）　<b style="color:#15803d;">☐ B 不重复 ¥19,900（人均 221）</b>　☐ C 普照限量 ¥17,400（人均 193）</td></tr>
-      <tr><td class="num">3</td><td><b>抽奖规则</b></td><td>☐ A 一次抽完（约 20 分钟）　<b style="color:#15803d;">☐ B 分两轮（约 25 分钟）</b>　☐ C 按组保底（约 30 分钟）</td></tr>
-      <tr><td class="num">4</td><td><b>游园会联动</b></td><td>☐ A 完全独立　<b style="color:#15803d;">☐ B 集章换机会（最多 +1）</b>　☐ C 冠军直通（4 人）</td></tr>
+    <table style="margin-top:10px;">
+      <tr><td style="color:var(--sub);width:104px;">费用</td><td><b>¥0</b>——抽奖箱我们自己有，不用买；号码券印刷 ≈¥100（可并入游园会物料一起印）</td></tr>
+      <tr><td style="color:var(--sub);">准备</td><td>印 90 张号码券，入场时发；号码可与游园会集章卡印在一起</td></tr>
+      <tr><td style="color:var(--sub);">玩法</td><td>现场摸球唱号，主持人同步播报，中奖号码不再回箱</td></tr>
+      <tr><td style="color:var(--sub);">人手</td><td>2 人：1 人摸球唱号、1 人记票核对</td></tr>
+      <tr><td style="color:var(--sub);">耗时</td><td>约 20–25 分钟</td></tr>
+      <tr><td style="color:var(--sub);">为什么选它</td><td>户外草坪没大屏、网络不稳——纸券<b style="color:#15803d;">零设备、零网络</b>，唯一风险是「人算错票」，加 1 个监票就解决</td></tr>
     </table>
-  </div>
-
-  <h2>💰 按推荐组合算总账（B + B + B + B）</h2>
-  <div class="card" style="border:1.5px solid #a9d5b8;background:#f4faf6;padding:6px 10px;">
-    <table>
-      <tr><th style="width:200px;">项目</th><th>金额 / 说明</th></tr>
-      <tr><td>奖品（配置 B · 不重复）</td><td class="num"><b class="hl">¥19,900</b>　人均 ¥221 · 90 人各一份（15 大奖 + 75 普照）</td></tr>
-      <tr><td>号码券印刷</td><td class="num">≈¥100　可并入游园会物料一起印</td></tr>
-      <tr style="background:#eaf6ee;"><td><b>抽奖合计</b></td><td class="num"><b class="hl" style="font-size:15px;">≈¥20,000</b>　人均 ≈¥222</td></tr>
-    </table>
-  </div>
-
-  <div class="card" style="border:2px solid #e0b4b4;background:#fdecec;margin-top:12px;">
-    <b style="font-size:14px;color:#8E0E16;">⚠️ 这个数比团建本身还大，必须先跟老板对齐</b>
-    <div style="font-size:13px;line-height:2;color:#5c4c42;margin-top:8px;">
-      · 团建本身：<b>¥22,580</b>（包场 20,880 + 大巴 1,700，人均 ¥251）<br>
-      · 加上抽奖（配置 B）：<b>¥42,580（人均 ≈¥473）</b>——<b style="color:#8E0E16;">总预算是原方案的 1.9 倍</b><br>
-      · 若选配置 A：¥44,080（人均 ≈¥490）｜若选配置 C：¥40,080（人均 ≈¥445）
-    </div>
-    <div style="font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.8;">
-      📌 需要提醒的一点：<b>参与奖 ¥100 × 75 人 = ¥7,500</b>，占了抽奖预算的 <b>38%</b>，比全部大奖的零头还多。要压预算，先动这里，别动特等奖——特等奖降下来，整场抽奖就没看点了。
-    </div>
   </div>
 
   <h2>🎁 奖品推荐池（点档位切换查看）</h2>
-  <div class="hint" style="margin-bottom:14px;">按奖品单价搭的框架，<b>每档留了空位</b>——把商品<b>链接或截图</b>发我，补实物图 + 到手价。已填 <b>6 款</b>。</div>
+  <div class="hint" style="margin-bottom:14px;">档位单价：特等 ¥3,000+ ｜ 一等 ¥1,000–2,000 ｜ 二等 ¥800 ｜ 三等 ¥300–500 ｜ 参与 ¥100。每档留了空位——把商品<b>链接或截图</b>发我，补实物图 + 到手价。已填 <b>6 款</b>。</div>
 
   <style>
   .pw input[type="radio"]{display:none}
@@ -1000,7 +802,7 @@
     </div>
   </div>
 
-  <div class="note">🛒 上面是<b>品类方向 + 参考款</b>，不是最终清单；奖品可与「📦 物料清单」合并采购。老板勾完决策 2 后补具体型号与渠道。</div>
+  <div class="note">🛒 上面是<b>品类方向 + 参考款</b>，不是最终清单；奖品可与「📦 物料清单」合并采购。</div>
 
   
 </section>
