@@ -62,6 +62,18 @@ body{font-family:"PingFang SC","Microsoft YaHei",-apple-system,"Helvetica Neue",
 .stfp.hot{background:#FBE3CE;color:#8A4B00}
 .stfp.warm{background:#FDF6DC;color:#7A5E00}
 tr.stfrowbad td{background:#FFF7F5}
+/* 待处理表：整表居中，列不错开（她 2026-12-02 要求） */
+#stfTbl{table-layout:auto}
+#stfTbl th,#stfTbl td,#stfTbl td.lft,#stfTbl td.num{text-align:center;vertical-align:middle}
+#stfTbl td{white-space:nowrap}
+#stfTbl td.nm{font-weight:700}
+.stfbtn{border:1px solid #C9DCD4;background:#fff;color:var(--mid);font-size:11.5px;font-weight:600;
+  padding:2px 9px;border-radius:11px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.stfbtn:hover{background:#E8F3EE;border-color:#9CC9B7}
+.stfbtn.undo{border-color:#E6D6D3;color:#B4554A}
+.stfbtn.undo:hover{background:#FBEDEB;border-color:#E0BBB4}
+tr.stfrowdone td{background:#F7F9F8;color:#A5B0AB}
+tr.stfrowdone td.nm{color:#8A9691}
 .hblink{margin-left:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);
   color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:16px;
   border:1px solid rgba(255,255,255,.22);white-space:nowrap}
@@ -807,7 +819,31 @@ if(D.anomaly){
         iT=H.indexOf("联系方式"), iH=H.indexOf("入职日期"),
         iC=H.indexOf("合同到期日"), iZ=H.indexOf("预计转正");
     var ALERT = 30;                       /* 提前多少天开始提醒 */
-    var WIN = 30, SHOWOLD = false;
+    var WIN = 30, SHOWOLD = false, SHOWDONE = false;
+
+    /* 「已办理」记忆：库里存 1=已办理 / 0=明确撤销，未存则回落到内置名单。
+       2026-12-02 她确认：施云春 / 黄新云 / 邓海婷 / 张雨婷 / 唐亚南 这 5 位已办好转正。 */
+    var DONE_KEY = "hr_stf_done_v1";
+    var DONE_SEED = {
+      "施云春|转正|2026年11月1日": 1,
+      "黄新云|转正|2026年11月1日": 1,
+      "邓海婷|转正|2026年11月11日": 1,
+      "张雨婷|转正|2026年11月13日": 1,
+      "唐亚南|转正|2026年11月17日": 1
+    };
+    var DONE = {};
+    try{ DONE = JSON.parse(localStorage.getItem(DONE_KEY) || "{}") || {}; }catch(e){ DONE = {}; }
+    function isDone(k){
+      var v = DONE[k];
+      if(v === 1) return true;
+      if(v === 0) return false;
+      return !!DONE_SEED[k];
+    }
+    function setDone(k, on){
+      DONE[k] = on ? 1 : 0;
+      try{ localStorage.setItem(DONE_KEY, JSON.stringify(DONE)); }catch(e){}
+    }
+
 
     function d0(){ var t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
     function pdate(v){
@@ -904,24 +940,35 @@ if(D.anomaly){
 
     function drawTodo(){
       var all = gather();
-      /* 三档窗口：30 / 90 天；「全部」= 所有逾期 + 未来 90 天内（不把 2029 年那种远期合同算成待办） */
-      var showOld = SHOWOLD || WIN >= 9999;
-      var list = all.filter(function(x){
-        if(x.n < -ALERT) return showOld;          /* 逾期超 30 天：默认折叠 */
-        return x.n <= (WIN >= 9999 ? 90 : WIN);
-      }).sort(function(a, b){ return a.n - b.n; });   /* 逾期最久 → 最近到期 */
+      all.forEach(function(x){
+        x.k = x.nm + "|" + x.t + "|" + fcn(x.dt);
+        x.done = isDone(x.k);
+      });
 
-      var oldOverdue = all.filter(function(x){ return x.n < -ALERT; }).length;
+      /* 三档窗口：30 / 90 天；「全部」= 所有逾期 + 未来 90 天内（不把 2029 年那种远期合同算成待办） */
+      function inWin(x){
+        if(x.n < -ALERT) return SHOWOLD || WIN >= 9999;   /* 逾期超 30 天：默认折叠 */
+        return x.n <= (WIN >= 9999 ? 90 : WIN);
+      }
+      var pend = all.filter(function(x){ return !x.done && inWin(x); })
+                    .sort(function(a, b){ return a.n - b.n; });   /* 逾期最久 → 最近到期 */
+      /* 已办理的不受窗口限制：只要标记过就能在里面找回（含已过窗口的） */
+      var doneList = all.filter(function(x){ return x.done; })
+                        .sort(function(a, b){ return a.n - b.n; });
+      var list = SHOWDONE ? pend.concat(doneList) : pend;
+
+      var oldOverdue = all.filter(function(x){ return !x.done && x.n < -ALERT; }).length;
       var canFold = oldOverdue > 0 && WIN < 9999;
 
-      document.getElementById("stfCnt").textContent = "共 " + list.length + " 项";
+      document.getElementById("stfCnt").textContent = "共 " + list.length + " 项"
+        + (SHOWDONE && doneList.length ? " · 含已办理 " + doneList.length : "");
 
-      var zz  = list.filter(function(x){ return x.t === "转正"; }).length;
-      var ct  = list.length - zz;
-      var bad = list.filter(function(x){ return x.n < 0; }).length;
+      var zz  = pend.filter(function(x){ return x.t === "转正"; }).length;
+      var ct  = pend.length - zz;
+      var bad = pend.filter(function(x){ return x.n < 0; }).length;
 
-      /* 角标固定按「30 天内」口径，切窗口不影响 */
-      var n30 = all.filter(function(x){ return x.n <= ALERT && x.n >= -ALERT; }).length;
+      /* 角标固定按「30 天内」口径、只算未办理的 */
+      var n30 = all.filter(function(x){ return !x.done && x.n <= ALERT && x.n >= -ALERT; }).length;
       ["stfBadge", "stfTabBadge"].forEach(function(id){
         var el = document.getElementById(id);
         if(!el) return;
@@ -951,36 +998,55 @@ if(D.anomaly){
              + '<a href="javascript:;" id="stfOld">' + (SHOWOLD ? '收起' : '展开查看') + '</a>'
              + '（多是已办完、没更新那一列）。';
       }
+      if(doneList.length){
+        note += ' 已标记办理 <b>' + doneList.length + '</b> 条，'
+             + '<a href="javascript:;" id="stfDoneTgl">' + (SHOWDONE ? '收起' : '查看') + '</a>'
+             + '（点错可在里面撤销）。';
+      }
       document.getElementById("stfNote").innerHTML = note;
       var ol = document.getElementById("stfOld");
       if(ol) ol.addEventListener("click", function(){ SHOWOLD = !SHOWOLD; drawTodo(); });
+      var dt = document.getElementById("stfDoneTgl");
+      if(dt) dt.addEventListener("click", function(){ SHOWDONE = !SHOWDONE; drawTodo(); });
 
-      var colsT = [{t:"类型"},{t:"姓名"},{t:"部门"},{t:"职位"},{t:"关键日期"},{t:"剩余"},{t:"联系方式"},{t:"入职日期"}];
+      var colsT = [{t:"类型"},{t:"姓名"},{t:"部门"},{t:"职位"},{t:"关键日期"},
+                   {t:"剩余"},{t:"联系方式"},{t:"入职日期"},{t:"操作"}];
       sortTbl(document.getElementById("stfTbl"), colsT,
-        list.map(function(x){ return [x.t, x.nm, x.dp, x.jb, fcn(x.dt), x.n, x.tel, x.hire]; }),
+        list.map(function(x){ return [x.t, x.nm, x.dp, x.jb, fcn(x.dt), x.n, x.tel, x.hire, x.k]; }),
         function(r0){
-          var n = +r0[5];
+          var n = +r0[5], k = r0[8], dn = isDone(k);
           var tg = (r0[0] === "转正")
             ? '<span class="stftg zz">转正</span>'
             : '<span class="stftg ct">合同到期</span>';
-          return "<tr class='" + (n < 0 ? "stfrowbad" : "") + "'>"
-            + "<td class='lft'>" + tg + "</td>"
-            + "<td class='lft'><b>" + esc(r0[1]) + "</b></td>"
-            + "<td class='lft'>" + cell(r0[2]) + "</td>"
-            + "<td class='lft'>" + cell(r0[3]) + "</td>"
-            + "<td class='num'>" + esc(r0[4]) + "</td>"
-            + "<td class='num'>" + pill(n) + "</td>"
-            + "<td class='num'>" + cell(r0[6]) + "</td>"
-            + "<td class='num'>" + cell(r0[7]) + "</td></tr>";
+          var cls = dn ? "stfrowdone" : (n < 0 ? "stfrowbad" : "");
+          return "<tr class='" + cls + "'>"
+            + "<td>" + tg + "</td>"
+            + "<td class='nm'>" + esc(r0[1]) + "</td>"
+            + "<td>" + cell(r0[2]) + "</td>"
+            + "<td>" + cell(r0[3]) + "</td>"
+            + "<td>" + esc(r0[4]) + "</td>"
+            + "<td>" + (dn ? '<span class="stfp">已办理</span>' : pill(n)) + "</td>"
+            + "<td>" + cell(r0[6]) + "</td>"
+            + "<td>" + cell(r0[7]) + "</td>"
+            + "<td><button class='stfbtn" + (dn ? " undo" : "") + "' data-k=\"" + esc(k)
+            +     "\" data-on='" + (dn ? 0 : 1) + "'>" + (dn ? "撤销" : "标记已办理") + "</button></td></tr>";
         });
     }
 
-    pn.querySelectorAll(".stfwin").forEach(function(b){
-      b.addEventListener("click", function(){
+    pn.querySelectorAll(".stfwin").forEach(function(b){      b.addEventListener("click", function(){
         pn.querySelectorAll(".stfwin").forEach(function(x){ x.classList.toggle("on", x===b); });
         WIN = +b.dataset.win; SHOWOLD = false; drawTodo();
       });
     });
+
+    /* 「已办理 / 撤销」：事件委托挂在表格上，排序重绘后依然有效 */
+    document.getElementById("stfTbl").addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest(".stfbtn") : null;
+      if(!b) return;
+      setDone(b.dataset.k, b.dataset.on === "1");
+      drawTodo();
+    });
+
     drawTodo();
   }
 
